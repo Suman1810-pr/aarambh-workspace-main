@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Score Anatomy — AarambhGrow Performance OS (prototype)</title>
+    <script>
+      (function () {
+        var t;
+        try {
+          t = new URLSearchParams(location.search).get("theme") || localStorage.getItem("agpm-theme");
+        } catch (e) {}
+        if (t !== "dark" && t !== "light") {
+          t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        document.documentElement.dataset.theme = t;
+      })();
+    </script>
+    <link rel="stylesheet" href="../tokens.css" />
+    <link rel="stylesheet" href="prototype.css" />
+    <script src="prototype.js" defer></script>
+  </head>
+  <body data-page="score-anatomy" data-role="management">
+    <div class="shell">
+      <aside class="sidebar" data-sidebar></aside>
+      <div class="main">
+        <header class="topbar" data-topbar data-crumbs="Performance / Appraisals / Kavya Nair, November 2026"></header>
+        <main class="page">
+          <section class="card" aria-labelledby="hero-title">
+            <div class="score-hero">
+              <svg class="ring" width="156" height="156" viewBox="0 0 120 120" role="img" aria-label="Final score 88.69 out of 100">
+                <defs>
+                  <linearGradient id="score-gradient" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" style="stop-color: var(--accent)" />
+                    <stop offset="1" style="stop-color: var(--accent-2)" />
+                  </linearGradient>
+                </defs>
+                <g transform="rotate(-90 60 60)">
+                  <circle class="track" cx="60" cy="60" r="50" stroke-width="8" />
+                  <circle class="seg" cx="60" cy="60" r="50" stroke-width="8" pathLength="100" stroke="url(#score-gradient)" stroke-dasharray="88.69 11.31" style="stroke-linecap: round" />
+                </g>
+                <text class="score-value" x="60" y="66" text-anchor="middle" style="font-size: 22px">88.69</text>
+                <text class="ring-sub" x="60" y="82" text-anchor="middle">out of 100</text>
+              </svg>
+              <div class="stack grow">
+                <div class="row wrap">
+                  <span class="avatar lg" aria-hidden="true">KN</span>
+                  <div>
+                    <h1 id="hero-title" style="font-size: var(--text-20)">Kavya Nair</h1>
+                    <p class="small muted">Web Developer · Web Development · November 2026</p>
+                  </div>
+                </div>
+                <div class="row wrap">
+                  <span class="grade a">A <span class="name">Excellent</span></span>
+                  <span class="pill info">Adjusted, not yet approved</span>
+                  <span class="small muted">Calculated <span class="mono">83.28</span>, one adjustment of <span class="mono">+5.41</span></span>
+                </div>
+                <div class="facts">
+                  <div class="fact"><div class="k">Coverage</div><div class="v">100%</div></div>
+                  <div class="fact"><div class="k">Available days</div><div class="v">24 of 24</div></div>
+                  <div class="fact"><div class="k">Target</div><div class="v">120.00 h</div></div>
+                  <div class="fact"><div class="k">Formula version</div><div class="v">v1</div></div>
+                </div>
+              </div>
+              <div class="row">
+                <button class="btn" type="button">Recalculate</button>
+                <button class="btn btn-primary" type="button">Approve</button>
+              </div>
+            </div>
+          </section>
+
+          <div class="grid split-wide">
+            <section class="card" aria-labelledby="anatomy-title">
+              <div class="card-head">
+                <h2 id="anatomy-title">How the score is made</h2>
+                <span class="small muted">Open a row for the formula and the source tasks</span>
+              </div>
+              <div class="kpi-head">
+                <span></span>
+                <span>Measure</span>
+                <span class="r">Score</span>
+                <span class="hide-sm">Out of 100</span>
+                <span class="r hide-sm">Weight</span>
+                <span class="r">Contribution</span>
+              </div>
+
+              <details class="kpi" open>
+                <summary>
+                  <span class="chev row"><i data-icon="chevron-right"></i></span>
+                  <span class="strong">Task target achievement</span>
+                  <span class="r">90.00</span>
+                  <span class="bar hide-sm"><span style="width: 90%"></span></span>
+                  <span class="r hide-sm">25%</span>
+                  <span class="r">22.50</span>
+                </summary>
+                <div class="kpi-detail">
+                  <div class="formula">weighted output ÷ pro-rated target
+= 108.00 ÷ 120.00 = 0.9000
+score = 0.9000 × 100 = 90.00   (capped at 100)</div>
+                  <div class="facts">
+                    <div class="fact"><div class="k">Raw</div><div class="v">0.9000</div></div>
+                    <div class="fact"><div class="k">Score</div><div class="v">90.00</div></div>
+                    <div class="fact"><div class="k">Weight</div><div class="v">25%</div></div>
+                    <div class="fact"><div class="k">Contribution</div><div class="v">22.50</div></div>
+                  </div>
+                  <div class="table-wrap">
+                    <table class="table">
+                      <thead>
+                        <tr>
+                          <th scope="col">Credited task</th>
+                          <th scope="col" class="num">Original estimate</th>
+                          <th scope="col" class="num">Complexity</th>
+                          <th scope="col" class="num">Share</th>
+                          <th scope="col" class="num">Output</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr><td><a href="task-drawer.html">Booking system integration</a> <span class="small muted">shared with Imran Sheikh</span></td><td class="num">40.00 h</td><td class="num">XL × 2.00</td><td class="num">60%</td><td class="num">48.00</td></tr>
+                        <tr><td><a href="task-drawer.html">Clinic locations module</a></td><td class="num">30.00 h</td><td class="num">M × 1.00</td><td class="num">100%</td><td class="num">30.00</td></tr>
+                        <tr><td><a href="task-drawer.html">Treatment pricing tables</a></td><td class="num">20.00 h</td><td class="num">L × 1.50</td><td class="num">100%</td><td class="num">30.00</td></tr>
+                      </tbody>
+                      <tfoot>
+                        <tr><td colspan="4">Weighted output</td><td class="num">108.00</td></tr>
+                      </tfoot>
+                    </table>
+                  </div>
+                </div>
+              </details>
+
+              <details class="kpi">
+                <summary>
+                  <span class="chev row"><i data-icon="chevron-right"></i></span>
+                  <span class="strong">Work quality</span>
+                  <span class="r">88.11</span>
+                  <span class="bar hide-sm"><span style="width: 88.11%"></span></span>
+                  <span class="r hide-sm">25%</span>
+                  <span class="r">22.03</span>
+                </summary>
+                <div class="kpi-detail">
+                  <div class="formula">sum(final review score × share-adjusted estimate) ÷ sum(share-adjusted estimate)
+= (80 × 24 + 100 × 30 + 80 × 20) ÷ 74
+= 6520 ÷ 74 = 88.11</div>
+                  <div class="table-wrap">
+                    <table class="table">
+                      <thead>
+                        <tr><th scope="col">Credited task</th><th scope="col" class="num">Share-adjusted estimate</th><th scope="col" class="num">Final review score</th></tr>
+                      </thead>
+                      <tbody>
+                        <tr><td>Booking system integration</td><td class="num">24.00 h</td><td class="num">80.00</td></tr>
+                        <tr><td>Clinic locations module</td><td class="num">30.00 h</td><td class="num">100.00</td></tr>
+                        <tr><td>Treatment pricing tables</td><td class="num">20.00 h</td><td class="num">80.00</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </details>
+
+              <details class="kpi">
+                <summary>
+                  <span class="chev row"><i data-icon="chevron-right"></i></span>
+                  <span><span class="strong">Deadline adherence</span> <span class="pill plain info">Adjusted to 100.00</span></span>
+                  <span class="r">72.97</span>
+                  <span class="bar hide-sm"><span style="width: 72.97%"></span></span>
+                  <span class="r hide-sm">20%</span>
+                  <span class="r">14.59</span>
+                </summary>
+                <div class="kpi-detail">
+                  <div class="formula">share-adjusted estimate of on-time tasks ÷ share-adjusted estimate of all credited tasks
+= (24 + 30) ÷ 74 = 0.7297
+score = 72.97</div>
+                  <div class="table-wrap">
+                    <table class="table">
+                      <thead>
+                        <tr><th scope="col">Credited task</th><th scope="col" class="num">Share-adjusted estimate</th><th scope="col">First submission</th></tr>
+                      </thead>
+                      <tbody>
+                        <tr><td>Booking system integration</td><td class="num">24.00 h</td><td><span class="pill success">On time</span></td></tr>
+                        <tr><td>Clinic locations module</td><td class="num">30.00 h</td><td><span class="pill success">On time</span></td></tr>
+                        <tr><td>Treatment pricing tables</td><td class="num">20.00 h</td><td><span class="pill danger">Late</span></td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <div class="note info">
+                    <i data-icon="info"></i>
+                    <span>The calculated value stays at 72.97. Anita Mehra adjusted this measure to 100.00, which changes its contribution from 14.59 to 20.00. The reason is in the history.</span>
+                  </div>
+                </div>
+              </details>
+
+              <details class="kpi">
+                <summary>
+                  <span class="chev row"><i data-icon="chevron-right"></i></span>
+                  <span class="strong">Timesheet submission</span>
+                  <span class="r">95.83</span>
+                  <span class="bar hide-sm"><span style="width: 95.83%"></span></span>
+                  <span class="r hide-sm">7.5%</span>
+                  <span class="r">7.19</span>
+                </summary>
+                <div class="kpi-detail">
+                  <div class="formula">available days with a submitted timesheet ÷ available days
+= 23 ÷ 24 = 0.9583
+score = 95.83</div>
+                  <p class="small muted">The day without a submitted timesheet is Saturday 14 November.</p>
+                </div>
+              </details>
+
+              <details class="kpi">
+                <summary>
+                  <span class="chev row"><i data-icon="chevron-right"></i></span>
+                  <span class="strong">Estimation accuracy</span>
+                  <span class="r">94.59</span>
+                  <span class="bar hide-sm"><span style="width: 94.59%"></span></span>
+                  <span class="r hide-sm">7.5%</span>
+                  <span class="r">7.09</span>
+                </summary>
+                <div class="kpi-detail">
+                  <div class="formula">task accuracy = 1 − min(|actual − estimate| ÷ estimate, 1)
+sum(task accuracy × share-adjusted estimate) ÷ sum(share-adjusted estimate)
+= (22 + 30 + 18) ÷ 74 = 0.9459
+score = 94.59</div>
+                  <div class="table-wrap">
+                    <table class="table">
+                      <thead>
+                        <tr><th scope="col">Credited task</th><th scope="col" class="num">Effective estimate</th><th scope="col" class="num">Counted actual</th><th scope="col" class="num">Accuracy</th></tr>
+                      </thead>
+                      <tbody>
+                        <tr><td>Booking system integration</td><td class="num">24.00 h</td><td class="num">26.00 h</td><td class="num">0.9167</td></tr>
+                        <tr><td>Clinic locations module</td><td class="num">30.00 h</td><td class="num">30.00 h</td><td class="num">1.0000</td></tr>
+                        <tr><td>Treatment pricing tables</td><td class="num">20.00 h</td><td class="num">22.00 h</td><td class="num">0.9000</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </details>
+
+              <details class="kpi">
+                <summary>
+                  <span class="chev row"><i data-icon="chevron-right"></i></span>
+                  <span class="strong">Employee-caused rework</span>
+                  <span class="r">61.26</span>
+                  <span class="bar hide-sm"><span style="width: 61.26%"></span></span>
+                  <span class="r hide-sm">10%</span>
+                  <span class="r">6.13</span>
+                </summary>
+                <div class="kpi-detail">
+                  <div class="formula">raw = 0.5 × (rework cycles ÷ tasks reviewed) + 0.5 × (rework hours ÷ share-adjusted estimate)
+= 0.5 × 1 ÷ 3 + 0.5 × 4 ÷ 74 = 0.1937
+score = (1 − 0.1937 ÷ 0.50) × 100 = 61.26   (lower raw is better; 0.50 or more scores 0)</div>
+                  <p class="small muted">One employee-caused rework cycle on Treatment pricing tables, with 4.00 h of rework. Client and management rework is never counted here.</p>
+                </div>
+              </details>
+
+              <details class="kpi">
+                <summary>
+                  <span class="chev row"><i data-icon="chevron-right"></i></span>
+                  <span class="strong">Communication and discipline</span>
+                  <span class="r">75.00</span>
+                  <span class="bar hide-sm"><span style="width: 75%"></span></span>
+                  <span class="r hide-sm">5%</span>
+                  <span class="r">3.75</span>
+                </summary>
+                <div class="kpi-detail">
+                  <div class="formula">(manager rating − 1) ÷ 4 × 100
+= (4 − 1) ÷ 4 × 100 = 75.00</div>
+                  <p class="small muted">Rated 4 of 5 by Anita Mehra on 30 November.</p>
+                </div>
+              </details>
+
+              <div class="card-foot">
+                <dl class="summary">
+                  <dt>Calculated score, the sum of the contributions</dt>
+                  <dd>83.28</dd>
+                  <dt>Adjustment to deadline adherence</dt>
+                  <dd>+5.41</dd>
+                  <dt class="strong" style="color: var(--text)">Final score</dt>
+                  <dd class="strong" style="color: var(--text)">88.69</dd>
+                </dl>
+              </div>
+            </section>
+
+            <div class="stack">
+              <section class="card" aria-labelledby="coverage-title">
+                <div class="card-head">
+                  <h2 id="coverage-title">Coverage</h2>
+                  <span class="pill success">Enough data</span>
+                </div>
+                <div class="card-body stack">
+                  <div class="overall"><span class="value">100%</span><span class="small muted">of the weight has data behind it</span></div>
+                  <div class="bar"><span style="width: 100%"></span></div>
+                  <p class="small muted">All 7 measures were scored from 3 credited tasks. Below 70% coverage, the score is flagged and needs a written reason before it can be approved.</p>
+                </div>
+              </section>
+
+              <section class="card" aria-labelledby="history-title">
+                <div class="card-head">
+                  <h2 id="history-title">History</h2>
+                  <span class="small muted">Nothing here can be edited</span>
+                </div>
+                <div class="card-body">
+                  <ol class="timeline">
+                    <li>
+                      <span class="strong">Adjustment by Anita Mehra</span> <span class="muted">· 1 Dec 2026, 11:42</span>
+                      <div class="row wrap" style="margin: var(--space-1) 0">
+                        <span class="chip">Deadline adherence <span class="old mono">72.97</span> <span class="new mono">100.00</span></span>
+                        <span class="chip">Final <span class="old mono">83.28</span> <span class="new mono">88.69</span></span>
+                      </div>
+                      <p class="muted">Treatment pricing tables was a day late because the client sent the price list on the due date. No deadline revision was filed at the time.</p>
+                    </li>
+                    <li><span class="strong">Anita Mehra</span> opened the review <span class="muted">· 1 Dec 2026, 11:20</span></li>
+                    <li><span class="strong">Calculated</span>, evaluation 1, formula v1: <span class="mono">83.28</span>, grade A <span class="muted">· 1 Dec 2026, 02:00</span></li>
+                  </ol>
+                </div>
+                <div class="card-foot">The grade stays at A. Kavya sees the score, this history, and the reason once the appraisal is published.</div>
+              </section>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

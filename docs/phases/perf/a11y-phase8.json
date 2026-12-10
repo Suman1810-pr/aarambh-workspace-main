@@ -1,0 +1,68 @@
+{
+  "keyboard": {
+    "loginFocusedTag": "INPUT",
+    "loginHasMain": 2
+  },
+  "axe": [
+    {
+      "name": "command-center",
+      "theme": "light",
+      "bad": [],
+      "contrastWarnings": [
+        {
+          "id": "color-contrast",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ]
+    },
+    {
+      "name": "reports",
+      "theme": "light",
+      "bad": [],
+      "contrastWarnings": []
+    },
+    {
+      "name": "tasks",
+      "theme": "light",
+      "bad": [],
+      "contrastWarnings": []
+    },
+    {
+      "name": "my-day",
+      "theme": "light",
+      "bad": [],
+      "contrastWarnings": []
+    },
+    {
+      "name": "command-center",
+      "theme": "dark",
+      "bad": [],
+      "contrastWarnings": []
+    },
+    {
+      "name": "reports",
+      "theme": "dark",
+      "bad": [],
+      "contrastWarnings": [
+        {
+          "id": "color-contrast",
+          "nodes": 15,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ]
+    },
+    {
+      "name": "tasks",
+      "theme": "dark",
+      "bad": [],
+      "contrastWarnings": []
+    },
+    {
+      "name": "my-day",
+      "theme": "dark",
+      "bad": [],
+      "contrastWarnings": []
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "path": "/projects",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "path": "/tasks?view=table",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "path": "/tasks?view=board",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "path": "/projects",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "path": "/tasks?view=table",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "path": "/tasks?view=board",
+    "theme": "dark",
+    "violations": []
+  }
+]

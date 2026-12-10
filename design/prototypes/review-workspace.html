@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Review Workspace — AarambhGrow Performance OS (prototype)</title>
+    <script>
+      (function () {
+        var t;
+        try {
+          t = new URLSearchParams(location.search).get("theme") || localStorage.getItem("agpm-theme");
+        } catch (e) {}
+        if (t !== "dark" && t !== "light") {
+          t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        document.documentElement.dataset.theme = t;
+      })();
+    </script>
+    <link rel="stylesheet" href="../tokens.css" />
+    <link rel="stylesheet" href="prototype.css" />
+    <script src="prototype.js" defer></script>
+  </head>
+  <body data-page="review-workspace" data-role="management">
+    <div class="shell">
+      <aside class="sidebar" data-sidebar></aside>
+      <div class="main">
+        <header class="topbar" data-topbar data-crumbs="Overview / Reviews / Homepage hero and navigation"></header>
+        <main class="page">
+          <div class="page-header">
+            <div>
+              <div class="row">
+                <span class="mono small muted">ORB-138</span>
+                <span class="pill accent">Submitted for review</span>
+                <span class="pill plain">Cycle 1</span>
+              </div>
+              <h1 style="margin-top: var(--space-2)">Homepage hero and navigation</h1>
+              <p>Orbit Dental website rebuild · submitted by Kavya Nair on 30 Nov 2026 at 16:40</p>
+            </div>
+            <div class="row">
+              <span class="small muted">Review <span class="mono">2</span> of <span class="mono">6</span></span>
+              <a class="btn" href="#"><i data-icon="chevron-left"></i> Previous</a>
+              <a class="btn" href="#">Next <i data-icon="chevron-right"></i></a>
+            </div>
+          </div>
+
+          <div class="grid split-wide">
+            <div class="stack">
+              <section class="card" aria-labelledby="facts-title">
+                <h2 id="facts-title" class="sr-only">Task facts</h2>
+                <div class="card-body facts">
+                  <div class="fact"><div class="k">Deadline</div><div class="v">30 Nov, 18:00</div><div class="small muted">Submitted 1h 20m early</div></div>
+                  <div class="fact"><div class="k">Estimate</div><div class="v">12.00 h</div><div class="small muted">Complexity: Large</div></div>
+                  <div class="fact"><div class="k">Logged</div><div class="v">11.33 h</div><div class="small muted">94% of the estimate</div></div>
+                  <div class="fact"><div class="k">Manual time</div><div class="v">0.00 h</div><div class="small muted">All from the timer</div></div>
+                </div>
+              </section>
+
+              <section class="card" aria-labelledby="evidence-title">
+                <div class="card-head">
+                  <h2 id="evidence-title">Evidence</h2>
+                  <span class="small muted">3 images, 2 links, 1 file</span>
+                </div>
+                <div class="card-body stack">
+                  <div>
+                    <span class="section-title">Note from Kavya Nair</span>
+                    <p style="margin-top: var(--space-1)">Hero uses the approved photo with the new headline. The navigation collapses to a sheet under 860px. The booking button stays visible on scroll. Lighthouse performance is 96 on mobile.</p>
+                  </div>
+
+                  <div class="evidence-grid">
+                    <a class="thumb" href="#">
+                      <span class="img"><i data-icon="image" data-size="20"></i></span>
+                      <span class="cap">Desktop, 1440px</span>
+                    </a>
+                    <a class="thumb" href="#">
+                      <span class="img"><i data-icon="image" data-size="20"></i></span>
+                      <span class="cap">Tablet, 768px</span>
+                    </a>
+                    <a class="thumb" href="#">
+                      <span class="img"><i data-icon="image" data-size="20"></i></span>
+                      <span class="cap">Mobile, 390px</span>
+                    </a>
+                  </div>
+
+                  <a class="linkrow" href="#">
+                    <i data-icon="link"></i>
+                    <span class="grow"><span class="strong">Staging site</span><span class="small muted truncate" style="display: block">staging.orbitdental.example</span></span>
+                    <span class="small muted">Opens in a new tab</span>
+                  </a>
+                  <a class="linkrow" href="#">
+                    <i data-icon="branch"></i>
+                    <span class="grow"><span class="strong">Pull request 87: hero and navigation</span><span class="small muted truncate" style="display: block">orbit-dental-web · 14 files changed</span></span>
+                    <span class="small muted">Opens in a new tab</span>
+                  </a>
+                  <a class="linkrow" href="#">
+                    <i data-icon="file"></i>
+                    <span class="grow"><span class="strong">Lighthouse report.pdf</span><span class="small muted" style="display: block">412 KB</span></span>
+                    <span class="small muted">Download</span>
+                  </a>
+                </div>
+              </section>
+
+              <section class="card" aria-labelledby="accept-title">
+                <div class="card-head">
+                  <h2 id="accept-title">Acceptance checklist</h2>
+                  <span class="small muted">Ticked by the assignee</span>
+                </div>
+                <div class="card-body">
+                  <div class="check-row"><i data-icon="check"></i> Hero matches the approved design at all three widths</div>
+                  <div class="check-row"><i data-icon="check"></i> Navigation is usable with the keyboard</div>
+                  <div class="check-row"><i data-icon="check"></i> Booking button is visible on scroll</div>
+                  <div class="check-row"><i data-icon="check"></i> Mobile Lighthouse performance is 90 or higher</div>
+                </div>
+              </section>
+            </div>
+
+            <section class="card sticky-side" data-review aria-labelledby="review-title">
+              <div class="card-head">
+                <h2 id="review-title">Your review</h2>
+                <span class="small muted">Keys <span class="kbd">1</span> to <span class="kbd">5</span> rate the highlighted row</span>
+              </div>
+              <div class="card-body stack">
+                <div>
+                  <div class="criterion" data-value="4">
+                    <span id="c1">Requirement match</span>
+                    <span class="stars" role="radiogroup" aria-labelledby="c1">
+                      <button class="star" type="button" role="radio" data-value="1" aria-label="1 star"><i data-icon="star"></i></button>
+                      <button class="star" type="button" role="radio" data-value="2" aria-label="2 stars"><i data-icon="star"></i></button>
+                      <button class="star" type="button" role="radio" data-value="3" aria-label="3 stars"><i data-icon="star"></i></button>
+                      <button class="star" type="button" role="radio" data-value="4" aria-label="4 stars"><i data-icon="star"></i></button>
+                      <button class="star" type="button" role="radio" data-value="5" aria-label="5 stars"><i data-icon="star"></i></button>
+                    </span>
+                  </div>
+                  <div class="criterion" data-value="5">
+                    <span id="c2">Completeness</span>
+                    <span class="stars" role="radiogroup" aria-labelledby="c2">
+                      <button class="star" type="button" role="radio" data-value="1" aria-label="1 star"><i data-icon="star"></i></button>
+                      <button class="star" type="button" role="radio" data-value="2" aria-label="2 stars"><i data-icon="star"></i></button>
+                      <button class="star" type="button" role="radio" data-value="3" aria-label="3 stars"><i data-icon="star"></i></button>
+                      <button class="star" type="button" role="radio" data-value="4" aria-label="4 stars"><i data-icon="star"></i></button>
+                      <button class="star" type="button" role="radio" data-value="5" aria-label="5 stars"><i data-icon="star"></i></button>
+                    </span>
+                  </div>
+                  <div class="criterion" data-value="4">
+                    <span id="c3">Visual quality</span>
+                    <span class="stars" role="radiogroup" aria-labelledby="c3">
+                      <button class="star" type="button" role="radio" data-value="1" aria-label="1 star"><i data-icon="star"></i></button>
+                      <button class="star" type="button" role="radio" data-value="2" aria-label="2 stars"><i data-icon="star"></i></button>
+                      <button class="star" type="button" role="radio" data-value="3" aria-label="3 stars"><i data-icon="star"></i></button>
+                      <button class="star" type="button" role="radio" data-value="4" aria-label="4 stars"><i data-icon="star"></i></button>
+                      <button class="star" type="button" role="radio" data-value="5" aria-label="5 stars"><i data-icon="star"></i></button>
+                    </span>
+                  </div>
+                  <div class="criterion" data-value="4">
+                    <span id="c4">Responsiveness</span>
+                    <span class="stars" role="radiogroup" aria-labelledby="c4">
+                      <button class="star" type="button" role="radio" data-value="1" aria-label="1 star"><i data-icon="star"></i></button>
+                      <button class="star" type="button" role="radio" data-value="2" aria-label="2 stars"><i data-icon="star"></i></button>
+                      <button class="star" type="button" role="radio" data-value="3" aria-label="3 stars"><i data-icon="star"></i></button>
+                      <button class="star" type="button" role="radio" data-value="4" aria-label="4 stars"><i data-icon="star"></i></button>
+                      <button class="star" type="button" role="radio" data-value="5" aria-label="5 stars"><i data-icon="star"></i></button>
+                    </span>
+                  </div>
+                </div>
+
+                <div class="row between" style="padding: 0 var(--space-3)">
+                  <span class="section-title">Cycle score</span>
+                  <div class="overall">
+                    <span class="value" data-overall aria-live="polite">85.00</span>
+                    <span class="small muted" data-overall-stars>4.25 stars average</span>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="feedback">Feedback for Kavya</label>
+                  <textarea class="textarea" id="feedback">Clean work. The hero holds up well on mobile and the navigation sheet is easy to use. Tighten the gap under the headline at 768px.</textarea>
+                  <span class="small muted">Kavya sees this once you submit.</span>
+                </div>
+
+                <fieldset class="field" style="border: 0; margin: 0; padding: 0">
+                  <legend class="label" style="padding: 0; margin-bottom: 6px">Decision</legend>
+                  <label class="choice"><input type="radio" name="decision" value="approve" checked /> Approve</label>
+                  <label class="choice"><input type="radio" name="decision" value="rework" /> Request rework</label>
+                </fieldset>
+
+                <div class="stack" data-rework-fields hidden>
+                  <div class="field">
+                    <label for="reason">Rework reason</label>
+                    <select class="select" id="reason">
+                      <option>Incomplete work</option>
+                      <option>Requirement not followed</option>
+                      <option>Poor quality</option>
+                      <option>Employee mistake</option>
+                      <option>Client change</option>
+                      <option>Management change</option>
+                      <option>Other</option>
+                    </select>
+                    <span class="small muted">The first four count against the employee. Client and management changes never do.</span>
+                  </div>
+                  <div class="field">
+                    <label for="rework-note">What needs to change</label>
+                    <textarea class="textarea" id="rework-note" placeholder="Be specific. The assignee works from this."></textarea>
+                  </div>
+                </div>
+              </div>
+              <div class="card-foot row between">
+                <span>A submitted review cannot be edited.</span>
+                <button class="btn btn-primary" type="button">Submit review</button>
+              </div>
+            </section>
+          </div>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

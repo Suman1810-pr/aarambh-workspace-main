@@ -1,0 +1,2 @@
+-- AlterTable
+ALTER TABLE `Task` ADD COLUMN `actualHours` DECIMAL(7, 2) NOT NULL DEFAULT 0;

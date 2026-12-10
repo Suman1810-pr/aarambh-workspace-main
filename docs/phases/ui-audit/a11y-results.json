@@ -1,0 +1,151 @@
+{
+  "axe": [
+    {
+      "page": "/login",
+      "theme": "light-desktop",
+      "violations": [],
+      "passes": 32
+    },
+    {
+      "page": "/login",
+      "theme": "dark-desktop",
+      "violations": [],
+      "passes": 32
+    },
+    {
+      "page": "/dashboard",
+      "theme": "light-desktop",
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must have their visible text as part of their accessible name"
+        }
+      ],
+      "passes": 35
+    },
+    {
+      "page": "/employees",
+      "theme": "light-desktop",
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must have their visible text as part of their accessible name"
+        }
+      ],
+      "passes": 39
+    },
+    {
+      "page": "/design-system",
+      "theme": "light-desktop",
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must have their visible text as part of their accessible name"
+        }
+      ],
+      "passes": 44
+    },
+    {
+      "page": "/dashboard",
+      "theme": "dark-desktop",
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must have their visible text as part of their accessible name"
+        }
+      ],
+      "passes": 35
+    },
+    {
+      "page": "/employees",
+      "theme": "dark-desktop",
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must have their visible text as part of their accessible name"
+        }
+      ],
+      "passes": 39
+    },
+    {
+      "page": "/design-system",
+      "theme": "dark-desktop",
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must have their visible text as part of their accessible name"
+        }
+      ],
+      "passes": 44
+    },
+    {
+      "page": "/login",
+      "theme": "light-mobile",
+      "violations": [],
+      "passes": 32
+    },
+    {
+      "page": "/login",
+      "theme": "dark-mobile",
+      "violations": [],
+      "passes": 32
+    },
+    {
+      "page": "/dashboard",
+      "theme": "light-mobile",
+      "violations": [],
+      "passes": 34
+    },
+    {
+      "page": "/employees",
+      "theme": "light-mobile",
+      "violations": [],
+      "passes": 39
+    },
+    {
+      "page": "/design-system",
+      "theme": "light-mobile",
+      "violations": [],
+      "passes": 43
+    },
+    {
+      "page": "/dashboard",
+      "theme": "dark-mobile",
+      "violations": [],
+      "passes": 34
+    },
+    {
+      "page": "/employees",
+      "theme": "dark-mobile",
+      "violations": [],
+      "passes": 39
+    },
+    {
+      "page": "/design-system",
+      "theme": "dark-mobile",
+      "violations": [],
+      "passes": 43
+    }
+  ],
+  "keyboard": [
+    "tab-focus:light=A",
+    "cmdk-open:light=true",
+    "cmdk-escape:light=true",
+    "tab-focus:dark=A",
+    "cmdk-open:dark=true",
+    "cmdk-escape:dark=true"
+  ],
+  "notes": []
+}

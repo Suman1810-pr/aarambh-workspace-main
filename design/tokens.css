@@ -1,0 +1,270 @@
+/*
+ * AarambhGrow Performance OS — design tokens
+ *
+ * Premium cool-neutral system with ink/charcoal accent (Corbel-inspired).
+ * Light is default; dark applies with data-theme="dark".
+ * Colours are OKLCH so themes stay balanced in lightness.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* ---- Neutrals: cool slate ---------------------------------------- */
+  --bg: oklch(0.975 0.004 250);
+  --surface-0: oklch(0.99 0.002 250);     /* control fill / wells */
+  --surface-1: oklch(1 0 0);               /* cards */
+  --surface-2: oklch(0.97 0.004 250);      /* table headers, hover */
+  --surface-3: oklch(0.945 0.006 250);     /* pressed, selected */
+  --overlay: oklch(0.18 0.02 255 / 0.42);
+
+  --border: oklch(0.91 0.008 250);
+  --border-strong: oklch(0.84 0.01 250);
+  --border-control: oklch(0.72 0.012 250);
+
+  --text: oklch(0.2 0.018 255);
+  --text-muted: oklch(0.42 0.016 255);
+  --text-subtle: oklch(0.5 0.014 255);
+  --text-on-accent: oklch(0.99 0.002 250);
+
+  /* ---- Accent: ink / charcoal -------------------------------------- */
+  --accent: oklch(0.28 0.02 255);
+  --accent-hover: oklch(0.22 0.018 255);
+  --accent-text: oklch(0.32 0.022 255);
+  --accent-soft: oklch(0.95 0.008 250);
+  --accent-soft-border: oklch(0.86 0.012 250);
+  --accent-2: oklch(0.55 0.02 250);
+  --ring: oklch(0.35 0.02 255);
+  --gradient-signal: linear-gradient(135deg, var(--accent), var(--accent-2));
+
+  /* ---- Semantic ---------------------------------------------------- */
+  --success-fg: oklch(0.42 0.1 160);
+  --success-bg: oklch(0.965 0.03 160);
+  --success-border: oklch(0.87 0.07 160);
+  --success-solid: oklch(0.58 0.12 160);
+
+  --warning-fg: oklch(0.45 0.1 70);
+  --warning-bg: oklch(0.965 0.035 85);
+  --warning-border: oklch(0.86 0.09 80);
+  --warning-solid: oklch(0.64 0.13 70);
+
+  --danger-fg: oklch(0.45 0.16 20);
+  --danger-bg: oklch(0.965 0.015 15);
+  --danger-border: oklch(0.87 0.06 15);
+  --danger-solid: oklch(0.55 0.18 20);
+
+  --info-fg: oklch(0.42 0.08 240);
+  --info-bg: oklch(0.965 0.012 235);
+  --info-border: oklch(0.87 0.05 235);
+  --info-solid: oklch(0.55 0.1 238);
+
+  /* ---- Grades ------------------------------------------------------ */
+  --grade-aplus-fg: oklch(0.42 0.08 178);
+  --grade-aplus-bg: oklch(0.965 0.03 178);
+  --grade-aplus-border: oklch(0.86 0.07 178);
+  --grade-a-fg: oklch(0.42 0.1 148);
+  --grade-a-bg: oklch(0.965 0.035 148);
+  --grade-a-border: oklch(0.86 0.08 148);
+  --grade-b-fg: oklch(0.4 0.06 255);
+  --grade-b-bg: oklch(0.965 0.01 255);
+  --grade-b-border: oklch(0.87 0.04 255);
+  --grade-c-fg: oklch(0.45 0.1 70);
+  --grade-c-bg: oklch(0.965 0.035 85);
+  --grade-c-border: oklch(0.86 0.09 80);
+  --grade-d-fg: oklch(0.45 0.16 20);
+  --grade-d-bg: oklch(0.965 0.015 15);
+  --grade-d-border: oklch(0.87 0.06 15);
+
+  /* ---- Charts: muted categorical ----------------------------------- */
+  --chart-1: oklch(0.35 0.03 255);
+  --chart-2: oklch(0.55 0.08 70);
+  --chart-3: oklch(0.5 0.07 180);
+  --chart-4: oklch(0.5 0.08 20);
+  --chart-5: oklch(0.55 0.05 240);
+  --chart-6: oklch(0.45 0.06 30);
+  --chart-7: oklch(0.48 0.04 300);
+  --chart-8: oklch(0.4 0.02 255);
+  --chart-grid: oklch(0.92 0.006 250);
+  --chart-axis: oklch(0.52 0.014 255);
+
+  /* ---- Heatmap: neutral sequential --------------------------------- */
+  --heat-0: oklch(0.96 0.006 250);
+  --heat-0-fg: oklch(0.45 0.016 255);
+  --heat-1: oklch(0.88 0.01 250);
+  --heat-1-fg: oklch(0.22 0.018 255);
+  --heat-2: oklch(0.72 0.015 250);
+  --heat-2-fg: oklch(0.2 0.018 255);
+  --heat-3: oklch(0.48 0.02 255);
+  --heat-3-fg: oklch(0.99 0.002 250);
+  --heat-4: oklch(0.28 0.02 255);
+  --heat-4-fg: oklch(0.99 0.002 250);
+
+  /* ---- Patterns ---------------------------------------------------- */
+  --hatch-line: oklch(0.2 0.018 255 / 0.14);
+  --hatch: repeating-linear-gradient(135deg, transparent 0 5px, var(--hatch-line) 5px 6px);
+
+  /* ---- Shadows ----------------------------------------------------- */
+  --shadow-1: 0 1px 2px oklch(0.2 0.02 255 / 0.05), 0 1px 1px oklch(0.2 0.02 255 / 0.03);
+  --shadow-2: 0 4px 20px -4px oklch(0.2 0.02 255 / 0.1), 0 2px 6px oklch(0.2 0.02 255 / 0.04);
+  --shadow-3: 0 18px 48px -12px oklch(0.2 0.02 255 / 0.18), 0 4px 12px oklch(0.2 0.02 255 / 0.06);
+
+  /* ---- Type -------------------------------------------------------- */
+  --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas,
+    monospace;
+
+  --text-12: 0.75rem;
+  --text-13: 0.8125rem;
+  --text-14: 0.875rem;
+  --text-16: 1rem;
+  --text-20: 1.25rem;
+  --text-24: 1.5rem;
+  --text-32: 2rem;
+
+  --leading-tight: 1.2;
+  --leading-normal: 1.45;
+  --tracking-heading: -0.015em;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  /* ---- Space: 4px grid --------------------------------------------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+
+  /* ---- Shape ------------------------------------------------------- */
+  --radius-control: 10px;
+  --radius-card: 16px;
+  --radius-sheet: 20px;
+  --radius-pill: 999px;
+
+  /* ---- Layout ------------------------------------------------------ */
+  --sidebar-width: 240px;
+  --sidebar-rail: 60px;
+  --topbar-height: 52px;
+  --drawer-width: 560px;
+  --touch-target: 44px;
+  --icon-sm: 16px;
+  --icon-md: 20px;
+  --icon-stroke: 1.5;
+
+  /* ---- Motion ------------------------------------------------------ */
+  --dur-fast: 140ms;
+  --dur-overlay: 220ms;
+  --dur-page: 320ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* ---- Layers ------------------------------------------------------ */
+  --z-sticky: 10;
+  --z-dock: 30;
+  --z-overlay: 40;
+  --z-toast: 50;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: oklch(0.15 0.01 255);
+  --surface-0: oklch(0.18 0.012 255);
+  --surface-1: oklch(0.19 0.012 255);
+  --surface-2: oklch(0.23 0.014 255);
+  --surface-3: oklch(0.28 0.016 255);
+  --overlay: oklch(0.06 0.01 255 / 0.65);
+
+  --border: oklch(0.28 0.014 255);
+  --border-strong: oklch(0.36 0.016 255);
+  --border-control: oklch(0.48 0.014 255);
+
+  --text: oklch(0.95 0.006 250);
+  --text-muted: oklch(0.78 0.012 250);
+  --text-subtle: oklch(0.68 0.012 250);
+  --text-on-accent: oklch(0.16 0.01 255);
+
+  --accent: oklch(0.92 0.008 250);
+  --accent-hover: oklch(0.98 0.004 250);
+  --accent-text: oklch(0.9 0.008 250);
+  --accent-soft: oklch(0.26 0.014 255);
+  --accent-soft-border: oklch(0.38 0.016 255);
+  --accent-2: oklch(0.7 0.02 250);
+  --ring: oklch(0.85 0.01 250);
+
+  --success-fg: oklch(0.8 0.12 160);
+  --success-bg: oklch(0.26 0.04 160);
+  --success-border: oklch(0.38 0.06 160);
+  --success-solid: oklch(0.7 0.14 160);
+
+  --warning-fg: oklch(0.84 0.12 80);
+  --warning-bg: oklch(0.27 0.04 70);
+  --warning-border: oklch(0.4 0.06 70);
+  --warning-solid: oklch(0.78 0.14 75);
+
+  --danger-fg: oklch(0.8 0.12 20);
+  --danger-bg: oklch(0.27 0.045 15);
+  --danger-border: oklch(0.4 0.08 15);
+  --danger-solid: oklch(0.68 0.16 18);
+
+  --info-fg: oklch(0.82 0.08 235);
+  --info-bg: oklch(0.26 0.035 240);
+  --info-border: oklch(0.38 0.05 238);
+  --info-solid: oklch(0.72 0.1 235);
+
+  --grade-aplus-fg: oklch(0.8 0.1 178);
+  --grade-aplus-bg: oklch(0.26 0.04 178);
+  --grade-aplus-border: oklch(0.38 0.06 178);
+  --grade-a-fg: oklch(0.8 0.12 148);
+  --grade-a-bg: oklch(0.26 0.045 148);
+  --grade-a-border: oklch(0.38 0.07 148);
+  --grade-b-fg: oklch(0.82 0.04 255);
+  --grade-b-bg: oklch(0.26 0.03 255);
+  --grade-b-border: oklch(0.38 0.04 255);
+  --grade-c-fg: oklch(0.84 0.12 80);
+  --grade-c-bg: oklch(0.27 0.04 70);
+  --grade-c-border: oklch(0.4 0.06 70);
+  --grade-d-fg: oklch(0.8 0.12 20);
+  --grade-d-bg: oklch(0.27 0.045 15);
+  --grade-d-border: oklch(0.4 0.08 15);
+
+  --chart-1: oklch(0.88 0.01 250);
+  --chart-2: oklch(0.78 0.1 70);
+  --chart-3: oklch(0.7 0.08 180);
+  --chart-4: oklch(0.72 0.1 20);
+  --chart-5: oklch(0.78 0.05 240);
+  --chart-6: oklch(0.65 0.08 30);
+  --chart-7: oklch(0.72 0.04 300);
+  --chart-8: oklch(0.55 0.02 255);
+  --chart-grid: oklch(0.26 0.012 255);
+  --chart-axis: oklch(0.68 0.012 250);
+
+  --heat-0: oklch(0.22 0.012 255);
+  --heat-0-fg: oklch(0.72 0.012 250);
+  --heat-1: oklch(0.32 0.014 255);
+  --heat-1-fg: oklch(0.95 0.006 250);
+  --heat-2: oklch(0.45 0.016 255);
+  --heat-2-fg: oklch(0.95 0.006 250);
+  --heat-3: oklch(0.65 0.014 250);
+  --heat-3-fg: oklch(0.16 0.01 255);
+  --heat-4: oklch(0.9 0.008 250);
+  --heat-4-fg: oklch(0.16 0.01 255);
+
+  --hatch-line: oklch(0.95 0.006 250 / 0.18);
+
+  --shadow-1: 0 1px 2px oklch(0 0 0 / 0.35);
+  --shadow-2: 0 4px 20px -4px oklch(0 0 0 / 0.45);
+  --shadow-3: 0 18px 48px -12px oklch(0 0 0 / 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-overlay: 0ms;
+    --dur-page: 0ms;
+  }
+}
