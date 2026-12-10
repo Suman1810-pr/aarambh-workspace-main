@@ -5,6 +5,7 @@ import { PrismaMariaDb } from "@prisma/adapter-mariadb";
 import { PrismaClient } from "../generated/prisma/client";
 import { hashPassword } from "../lib/auth/password";
 import { newId } from "../lib/id";
+import { mariaPoolConfig } from "../lib/prisma-mariadb";
 
 const email = (process.argv[2] || "").trim().toLowerCase();
 const password = process.argv[3] || "";
@@ -24,7 +25,7 @@ const prisma =
             : databaseUrl,
         }),
       })
-    : new PrismaClient({ adapter: new PrismaMariaDb(databaseUrl) });
+    : new PrismaClient({ adapter: new PrismaMariaDb(mariaPoolConfig(databaseUrl)) });
 
 async function main() {
   const role = await prisma.role.findUnique({ where: { key: "super_admin" } });

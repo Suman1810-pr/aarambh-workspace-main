@@ -6,6 +6,7 @@ import { PrismaClient } from "../generated/prisma/client";
 import { hashPassword } from "../lib/auth/password";
 import { newId } from "../lib/id";
 import { PERMISSIONS, ROLE_MATRIX, type RoleKey } from "../lib/permissions/keys";
+import { mariaPoolConfig } from "../lib/prisma-mariadb";
 
 const provider = process.env.DATABASE_PROVIDER || "sqlite";
 const databaseUrl = process.env.DATABASE_URL || "file:./prisma/dev.db";
@@ -18,7 +19,7 @@ const prisma =
             : databaseUrl,
         }),
       })
-    : new PrismaClient({ adapter: new PrismaMariaDb(databaseUrl) });
+    : new PrismaClient({ adapter: new PrismaMariaDb(mariaPoolConfig(databaseUrl)) });
 
 const ROLE_NAMES: Record<RoleKey, string> = {
   super_admin: "Super Admin",

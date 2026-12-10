@@ -8,6 +8,7 @@ import { PrismaMariaDb } from "@prisma/adapter-mariadb";
 import { PrismaClient } from "../generated/prisma/client";
 import { newId } from "../lib/id";
 import { createWorkerHandlers } from "../services/worker/jobs";
+import { mariaPoolConfig } from "../lib/prisma-mariadb";
 
 const provider = process.env.DATABASE_PROVIDER || "sqlite";
 const databaseUrl = process.env.DATABASE_URL || "file:./prisma/dev.db";
@@ -19,7 +20,7 @@ function createPrisma() {
       : databaseUrl;
     return new PrismaClient({ adapter: new PrismaBetterSqlite3({ url }) });
   }
-  return new PrismaClient({ adapter: new PrismaMariaDb(databaseUrl) });
+  return new PrismaClient({ adapter: new PrismaMariaDb(mariaPoolConfig(databaseUrl)) });
 }
 
 const prisma = createPrisma();
