@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Task drawer — AarambhGrow Performance OS (prototype)</title>
+    <script>
+      (function () {
+        var t;
+        try {
+          t = new URLSearchParams(location.search).get("theme") || localStorage.getItem("agpm-theme");
+        } catch (e) {}
+        if (t !== "dark" && t !== "light") {
+          t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        document.documentElement.dataset.theme = t;
+      })();
+    </script>
+    <link rel="stylesheet" href="../tokens.css" />
+    <link rel="stylesheet" href="prototype.css" />
+    <script src="prototype.js" defer></script>
+  </head>
+  <body data-page="task-drawer" data-role="management">
+    <div class="shell">
+      <aside class="sidebar" data-sidebar></aside>
+      <div class="main">
+        <header class="topbar" data-topbar data-crumbs="Work / Tasks"></header>
+        <main class="page">
+          <div class="page-header">
+            <div>
+              <h1>Tasks</h1>
+              <p>48 open tasks across 4 projects.</p>
+            </div>
+            <div class="row">
+              <div class="segmented" role="group" aria-label="View">
+                <button type="button" aria-pressed="true">Table</button>
+                <button type="button" aria-pressed="false">Board</button>
+                <button type="button" aria-pressed="false">Calendar</button>
+                <button type="button" aria-pressed="false">Timeline</button>
+              </div>
+              <button class="btn btn-primary" type="button"><i data-icon="plus"></i> New task</button>
+            </div>
+          </div>
+
+          <div class="filterbar" role="group" aria-label="Filters">
+            <button class="filter" type="button"><span class="k">Project</span> All <i data-icon="chevron-down"></i></button>
+            <button class="filter" type="button"><span class="k">Assignee</span> Everyone <i data-icon="chevron-down"></i></button>
+            <button class="filter" type="button"><span class="k">Status</span> Open <i data-icon="chevron-down"></i></button>
+            <button class="filter" type="button"><span class="k">Deadline</span> Any <i data-icon="chevron-down"></i></button>
+            <span class="updated">Showing 8 of 48</span>
+          </div>
+
+          <div class="card table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th scope="col">Task</th>
+                  <th scope="col">Project</th>
+                  <th scope="col">Assignee</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Priority</th>
+                  <th scope="col">Deadline</th>
+                  <th scope="col" class="num">Estimate</th>
+                  <th scope="col" class="num">Actual</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr aria-selected="true">
+                  <td><button class="linklike" type="button" data-drawer-open>Service pages redesign</button></td>
+                  <td class="muted">Orbit Dental website rebuild</td>
+                  <td><span class="row"><span class="avatar" aria-hidden="true">RD</span>Rohan Deshmukh</span></td>
+                  <td><span class="pill warning">Rework required</span></td>
+                  <td>High</td>
+                  <td>Today, 18:00</td>
+                  <td class="num">8.00 h</td>
+                  <td class="num">6.00 h</td>
+                </tr>
+                <tr>
+                  <td><button class="linklike" type="button" data-drawer-open>Appointment booking form</button></td>
+                  <td class="muted">Orbit Dental website rebuild</td>
+                  <td><span class="row"><span class="avatar" aria-hidden="true">RD</span>Rohan Deshmukh</span></td>
+                  <td><span class="pill info">In progress</span></td>
+                  <td>High</td>
+                  <td>Thu 3 Dec</td>
+                  <td class="num">16.00 h</td>
+                  <td class="num">9.67 h</td>
+                </tr>
+                <tr>
+                  <td><button class="linklike" type="button" data-drawer-open>Homepage hero and navigation</button></td>
+                  <td class="muted">Orbit Dental website rebuild</td>
+                  <td><span class="row"><span class="avatar" aria-hidden="true">KN</span>Kavya Nair</span></td>
+                  <td><span class="pill accent">Submitted for review</span></td>
+                  <td>High</td>
+                  <td>Mon 30 Nov</td>
+                  <td class="num">12.00 h</td>
+                  <td class="num">11.33 h</td>
+                </tr>
+                <tr>
+                  <td><button class="linklike" type="button" data-drawer-open>November keyword report</button></td>
+                  <td class="muted">Saffron Kitchen SEO retainer</td>
+                  <td><span class="row"><span class="avatar" aria-hidden="true">SK</span>Sneha Kulkarni</span></td>
+                  <td><span class="pill info">In progress</span></td>
+                  <td>Medium</td>
+                  <td><span class="pill danger">6 days late</span></td>
+                  <td class="num">10.00 h</td>
+                  <td class="num">12.50 h</td>
+                </tr>
+                <tr>
+                  <td><button class="linklike" type="button" data-drawer-open>Search campaign setup</button></td>
+                  <td class="muted">Northwind Realty lead campaign</td>
+                  <td><span class="row"><span class="avatar" aria-hidden="true">TS</span>Tanvi Shah</span></td>
+                  <td><span class="pill info">In progress</span></td>
+                  <td>High</td>
+                  <td><span class="pill warning">Tomorrow</span></td>
+                  <td class="num">14.00 h</td>
+                  <td class="num">5.25 h</td>
+                </tr>
+                <tr>
+                  <td><button class="linklike" type="button" data-drawer-open>Landing page copy variants</button></td>
+                  <td class="muted">Northwind Realty lead campaign</td>
+                  <td><span class="row"><span class="avatar" aria-hidden="true">MJ</span>Meera Joshi</span></td>
+                  <td><span class="pill accent">Submitted for review</span></td>
+                  <td>Medium</td>
+                  <td>Mon 30 Nov</td>
+                  <td class="num">6.00 h</td>
+                  <td class="num">6.75 h</td>
+                </tr>
+                <tr>
+                  <td><button class="linklike" type="button" data-drawer-open>Gallery lightbox</button></td>
+                  <td class="muted">Orbit Dental website rebuild</td>
+                  <td><span class="row"><span class="avatar" aria-hidden="true">RD</span>Rohan Deshmukh</span></td>
+                  <td><span class="pill info">In progress</span></td>
+                  <td>Medium</td>
+                  <td>Fri 4 Dec</td>
+                  <td class="num">18.00 h</td>
+                  <td class="num">15.00 h</td>
+                </tr>
+                <tr>
+                  <td><button class="linklike" type="button" data-drawer-open>Logo lockup exploration</button></td>
+                  <td class="muted">AarambhGrow brand refresh</td>
+                  <td><span class="row"><span class="avatar" aria-hidden="true">AR</span>Aditya Rao</span></td>
+                  <td><span class="pill">Assigned</span></td>
+                  <td>Low</td>
+                  <td>Wed 9 Dec</td>
+                  <td class="num">8.00 h</td>
+                  <td class="num">0.00 h</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="small muted">In this prototype every row opens the same drawer.</p>
+        </main>
+      </div>
+    </div>
+
+    <div class="scrim" data-scrim></div>
+    <aside class="drawer" data-drawer role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <div class="drawer-head">
+        <div class="row between">
+          <div class="row">
+            <span class="mono small muted">ORB-142</span>
+            <span class="pill warning">Rework required</span>
+            <span class="pill plain">High priority</span>
+          </div>
+          <button class="icon-btn" type="button" data-drawer-close aria-label="Close task"><i data-icon="x"></i></button>
+        </div>
+        <h2 id="drawer-title">Service pages redesign</h2>
+        <div class="row wrap">
+          <span class="chip" title="Changed by Anita Mehra on 26 Nov. Reason: client change. Not counted against the employee.">
+            <i data-icon="calendar"></i> Deadline <span class="old mono">27 Nov</span> <span class="new mono">1 Dec</span> · client change
+          </span>
+          <span class="chip" title="Approved by Anita Mehra on 26 Nov. Reason: client added two service pages. Not counted against the employee.">
+            <i data-icon="clock"></i> Estimate <span class="old mono">6.00 h</span> <span class="new mono">8.00 h</span> · client change
+          </span>
+        </div>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Task sections">
+        <button class="tab" role="tab" type="button" id="tab-overview" aria-controls="panel-overview" aria-selected="true">Overview</button>
+        <button class="tab" role="tab" type="button" id="tab-subtasks" aria-controls="panel-subtasks" aria-selected="false" tabindex="-1">Subtasks and checklist</button>
+        <button class="tab" role="tab" type="button" id="tab-time" aria-controls="panel-time" aria-selected="false" tabindex="-1">Time</button>
+        <button class="tab" role="tab" type="button" id="tab-reviews" aria-controls="panel-reviews" aria-selected="false" tabindex="-1">Reviews and rework</button>
+        <button class="tab" role="tab" type="button" id="tab-activity" aria-controls="panel-activity" aria-selected="false" tabindex="-1">Activity</button>
+      </div>
+
+      <div class="drawer-body">
+        <div class="stack" role="tabpanel" id="panel-overview" aria-labelledby="tab-overview">
+          <p>Rebuild the six service pages on the new template. Each page needs the treatment summary, a price range, a before and after gallery, and a booking call to action.</p>
+          <dl class="meta">
+            <dt>Project</dt>
+            <dd>Orbit Dental website rebuild</dd>
+            <dt>Assignee</dt>
+            <dd><span class="row"><span class="avatar" aria-hidden="true">RD</span>Rohan Deshmukh</span></dd>
+            <dt>Reviewer</dt>
+            <dd><span class="row"><span class="avatar" aria-hidden="true">AM</span>Anita Mehra</span></dd>
+            <dt>Complexity</dt>
+            <dd>Medium <span class="muted">(multiplier 1.00)</span></dd>
+            <dt>Deadline</dt>
+            <dd><span class="mono">1 Dec 2026, 18:00</span> <span class="muted">· originally 27 Nov</span></dd>
+            <dt>Estimate</dt>
+            <dd><span class="mono">8.00 h</span> <span class="muted">· originally 6.00 h</span></dd>
+            <dt>Time logged</dt>
+            <dd>
+              <div class="stack" style="gap: var(--space-1)">
+                <span><span class="mono">6.00 h</span> <span class="muted">of 8.00 h, 75%</span></span>
+                <div class="bar"><span style="width: 75%"></span></div>
+              </div>
+            </dd>
+            <dt>First submitted</dt>
+            <dd><span class="mono">27 Nov 2026, 17:10</span> <span class="muted">· on time</span></dd>
+          </dl>
+          <div class="note info">
+            <i data-icon="info"></i>
+            <span>KPI calculations use the original estimate of 6.00 h for output, and the revised deadline because the change came from the client.</span>
+          </div>
+        </div>
+
+        <div class="stack" role="tabpanel" id="panel-subtasks" aria-labelledby="tab-subtasks" hidden>
+          <div class="row between">
+            <span class="section-title">Checklist</span>
+            <span class="small muted">4 of 6 done</span>
+          </div>
+          <div class="bar"><span style="width: 66.7%"></span></div>
+          <div>
+            <label class="check-row"><input type="checkbox" checked /> Treatment summary on all six pages</label>
+            <label class="check-row"><input type="checkbox" checked /> Price range block</label>
+            <label class="check-row"><input type="checkbox" checked /> Booking call to action</label>
+            <label class="check-row"><input type="checkbox" checked /> Mobile layout at 390px</label>
+            <label class="check-row"><input type="checkbox" /> Before and after gallery on Implants and Braces</label>
+            <label class="check-row"><input type="checkbox" /> Alt text on gallery images</label>
+          </div>
+          <span class="section-title">Subtasks</span>
+          <ul>
+            <li class="task-row" style="padding-inline: 0">
+              <div class="grow"><span class="strong">Gallery component for service pages</span><p class="small muted">Rohan Deshmukh · 2.00 h</p></div>
+              <span class="pill info">In progress</span>
+            </li>
+            <li class="task-row" style="padding-inline: 0">
+              <div class="grow"><span class="strong">Price range content from client</span><p class="small muted">Kavya Nair · 0.50 h</p></div>
+              <span class="pill success">Approved</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="stack" role="tabpanel" id="panel-time" aria-labelledby="tab-time" hidden>
+          <div class="grid cols-2">
+            <div class="fact"><div class="k">Logged</div><div class="v">6.00 h</div></div>
+            <div class="fact"><div class="k">Estimate</div><div class="v">8.00 h</div></div>
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th scope="col">Date</th>
+                  <th scope="col">Source</th>
+                  <th scope="col">Note</th>
+                  <th scope="col" class="num">Hours</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td class="mono">24 Nov</td><td>Timer</td><td class="muted">Template and first three pages</td><td class="num">2.50</td></tr>
+                <tr><td class="mono">25 Nov</td><td>Timer</td><td class="muted">Remaining pages</td><td class="num">2.00</td></tr>
+                <tr><td class="mono">26 Nov</td><td><span class="pill plain">Manual</span></td><td class="muted">Client call, timer was not started</td><td class="num">0.50</td></tr>
+                <tr><td class="mono">30 Nov</td><td>Timer <span class="pill plain warning">Rework</span></td><td class="muted">Gallery on Implants page</td><td class="num">1.00</td></tr>
+              </tbody>
+              <tfoot>
+                <tr><td colspan="3">Total</td><td class="num">6.00</td></tr>
+              </tfoot>
+            </table>
+          </div>
+          <p class="small muted">Rework time is 1.00 h so far. It is counted as employee-caused because of the reason recorded on the review.</p>
+        </div>
+
+        <div class="stack" role="tabpanel" id="panel-reviews" aria-labelledby="tab-reviews" hidden>
+          <div class="row between">
+            <span class="strong">Review cycle 1</span>
+            <span class="small muted">Anita Mehra · 28 Nov 2026, 11:05</span>
+          </div>
+          <dl class="meta">
+            <dt>Requirement match</dt>
+            <dd class="mono">3 of 5</dd>
+            <dt>Completeness</dt>
+            <dd class="mono">3 of 5</dd>
+            <dt>Visual quality</dt>
+            <dd class="mono">4 of 5</dd>
+            <dt>Responsiveness</dt>
+            <dd class="mono">4 of 5</dd>
+            <dt>Cycle score</dt>
+            <dd><span class="mono strong">70.00</span> <span class="muted">· 3.50 stars average × 20</span></dd>
+            <dt>Decision</dt>
+            <dd><span class="pill warning">Rework requested</span></dd>
+            <dt>Reason</dt>
+            <dd>Incomplete work <span class="muted">· employee-caused</span></dd>
+          </dl>
+          <div class="quote">The before and after gallery is missing on Implants and Braces, and the gallery images on the other four pages have no alt text. Layout and spacing are good.</div>
+          <p class="small muted">This review cannot be edited. The resubmission creates cycle 2, and the last cycle's score is the one used for quality.</p>
+        </div>
+
+        <div role="tabpanel" id="panel-activity" aria-labelledby="tab-activity" hidden>
+          <ol class="timeline">
+            <li><span class="strong">Rohan Deshmukh</span> logged 1.00 h of rework <span class="muted">· 30 Nov, 15:20</span></li>
+            <li><span class="strong">Anita Mehra</span> requested rework: incomplete work <span class="muted">· 28 Nov, 11:05</span></li>
+            <li><span class="strong">Rohan Deshmukh</span> submitted for review with 3 evidence items <span class="muted">· 27 Nov, 17:10</span></li>
+            <li><span class="strong">Anita Mehra</span> approved the estimate change from 6.00 h to 8.00 h <span class="muted">· 26 Nov, 12:40</span></li>
+            <li><span class="strong">Anita Mehra</span> moved the deadline from 27 Nov to 1 Dec: client change <span class="muted">· 26 Nov, 12:38</span></li>
+            <li><span class="strong">Rohan Deshmukh</span> started work <span class="muted">· 24 Nov, 10:02</span></li>
+            <li><span class="strong">Anita Mehra</span> created the task and assigned it to Rohan Deshmukh <span class="muted">· 23 Nov, 16:45</span></li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="drawer-foot">
+        <button class="btn" type="button">Revise deadline</button>
+        <button class="btn" type="button">Reassign</button>
+        <button class="btn btn-primary" type="button">Open full task</button>
+      </div>
+    </aside>
+  </body>
+</html>

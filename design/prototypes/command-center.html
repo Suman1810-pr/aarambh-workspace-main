@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Command Center — AarambhGrow Performance OS (prototype)</title>
+    <script>
+      (function () {
+        var t;
+        try {
+          t = new URLSearchParams(location.search).get("theme") || localStorage.getItem("agpm-theme");
+        } catch (e) {}
+        if (t !== "dark" && t !== "light") {
+          t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        document.documentElement.dataset.theme = t;
+      })();
+    </script>
+    <link rel="stylesheet" href="../tokens.css" />
+    <link rel="stylesheet" href="prototype.css" />
+    <script src="prototype.js" defer></script>
+  </head>
+  <body data-page="command-center" data-role="management">
+    <div class="shell">
+      <aside class="sidebar" data-sidebar></aside>
+      <div class="main">
+        <header class="topbar" data-topbar data-crumbs="Overview / Command Center"></header>
+        <main class="page">
+          <div class="page-header">
+            <div>
+              <h1>Command Center</h1>
+              <p>Where the team stands this month, and what needs a decision from you.</p>
+            </div>
+            <a class="btn btn-primary" href="#attention">Open approvals <span class="mono">9</span></a>
+          </div>
+
+          <div class="filterbar" role="group" aria-label="Filters">
+            <button class="filter" type="button"><span class="k">Period</span> November 2026 <i data-icon="chevron-down"></i></button>
+            <button class="filter" type="button"><span class="k">Department</span> All <i data-icon="chevron-down"></i></button>
+            <button class="filter" type="button"><span class="k">Employee</span> Everyone <i data-icon="chevron-down"></i></button>
+            <button class="filter" type="button"><span class="k">Project</span> All <i data-icon="chevron-down"></i></button>
+            <button class="filter" type="button"><span class="k">Status</span> Open <i data-icon="chevron-down"></i></button>
+            <span class="updated">Last updated 14:02</span>
+          </div>
+
+          <section class="card" aria-label="Key metrics">
+            <div class="strip">
+              <div class="metric">
+                <span class="label">Active tasks</span>
+                <span class="value">48</span>
+                <span class="delta"><i data-icon="arrow-up"></i> 6 more than October</span>
+                <svg class="spark" viewBox="0 0 100 28" preserveAspectRatio="none" role="img" aria-label="Active tasks over the last 8 weeks, rising from 39 to 48">
+                  <polyline points="0,24 14,22 28,23 42,18 57,16 71,12 85,10 100,6" />
+                </svg>
+              </div>
+              <div class="metric">
+                <span class="label">On-time delivery</span>
+                <span class="value">86<span class="unit">%</span></span>
+                <span class="delta good"><i data-icon="arrow-up"></i> 4 points better than October</span>
+                <svg class="spark" viewBox="0 0 100 28" preserveAspectRatio="none" role="img" aria-label="On-time delivery over the last 8 weeks, rising from 79 to 86 percent">
+                  <polyline points="0,22 14,20 28,21 42,17 57,18 71,12 85,10 100,8" />
+                </svg>
+              </div>
+              <div class="metric">
+                <span class="label">Average quality</span>
+                <span class="value">82<span class="unit"> / 100</span></span>
+                <span class="delta bad"><i data-icon="arrow-down"></i> 1 point lower than October</span>
+                <svg class="spark" viewBox="0 0 100 28" preserveAspectRatio="none" role="img" aria-label="Average quality over the last 8 weeks, between 81 and 84">
+                  <polyline points="0,10 14,8 28,12 42,9 57,11 71,10 85,13 100,12" />
+                </svg>
+              </div>
+              <div class="metric">
+                <span class="label">Employee-caused rework</span>
+                <span class="value">14<span class="unit">%</span></span>
+                <span class="delta good"><i data-icon="arrow-down"></i> 3 points lower than October</span>
+                <svg class="spark" viewBox="0 0 100 28" preserveAspectRatio="none" role="img" aria-label="Employee-caused rework over the last 8 weeks, falling from 19 to 14 percent">
+                  <polyline points="0,6 14,8 28,7 42,12 57,14 71,15 85,19 100,21" />
+                </svg>
+              </div>
+              <div class="metric">
+                <span class="label">Timesheet compliance</span>
+                <span class="value">93<span class="unit">%</span></span>
+                <span class="delta good"><i data-icon="arrow-up"></i> 2 points better than October</span>
+                <svg class="spark" viewBox="0 0 100 28" preserveAspectRatio="none" role="img" aria-label="Timesheet compliance over the last 8 weeks, between 90 and 94 percent">
+                  <polyline points="0,14 14,12 28,15 42,11 57,10 71,12 85,8 100,8" />
+                </svg>
+              </div>
+            </div>
+          </section>
+
+          <section class="card" id="attention" aria-labelledby="attention-title">
+            <div class="card-head">
+              <h2 id="attention-title">Needs attention</h2>
+              <span class="small muted">Each card opens a filtered list</span>
+            </div>
+            <div class="card-body">
+              <div class="queue">
+                <a class="queue-item" href="task-drawer.html">
+                  <span class="pill danger">Overdue</span>
+                  <span class="count">5</span>
+                  <span>Tasks past their deadline</span>
+                  <span class="small muted">Oldest is 6 days late</span>
+                  <span class="go">Open tasks <i data-icon="arrow-right"></i></span>
+                </a>
+                <a class="queue-item" href="review-workspace.html">
+                  <span class="pill info">Waiting</span>
+                  <span class="count">6</span>
+                  <span>Reviews to complete</span>
+                  <span class="small muted">Oldest submitted 2 days ago</span>
+                  <span class="go">Start reviewing <i data-icon="arrow-right"></i></span>
+                </a>
+                <a class="queue-item" href="#">
+                  <span class="pill info">Waiting</span>
+                  <span class="count">4</span>
+                  <span>Timesheets to approve</span>
+                  <span class="small muted">Week of 23 November</span>
+                  <span class="go">Open timesheets <i data-icon="arrow-right"></i></span>
+                </a>
+                <a class="queue-item" href="task-drawer.html">
+                  <span class="pill warning">At risk</span>
+                  <span class="count">3</span>
+                  <span>Deadlines within 48 hours</span>
+                  <span class="small muted">Each is under half done</span>
+                  <span class="go">Open tasks <i data-icon="arrow-right"></i></span>
+                </a>
+                <a class="queue-item" href="score-anatomy.html">
+                  <span class="pill warning">Due</span>
+                  <span class="count">14</span>
+                  <span>November appraisals</span>
+                  <span class="small muted">Publish by 5 December</span>
+                  <span class="go">Open appraisals <i data-icon="arrow-right"></i></span>
+                </a>
+              </div>
+            </div>
+          </section>
+
+          <div class="grid split-even">
+            <section class="card" aria-labelledby="dept-title">
+              <div class="card-head">
+                <h2 id="dept-title">Department comparison</h2>
+                <div class="legend">
+                  <span class="key"><span class="swatch"></span>Web Development</span>
+                  <span class="key"><span class="swatch" style="background: var(--chart-2)"></span>Digital Marketing</span>
+                </div>
+              </div>
+              <div class="card-body stack">
+                <div class="compare">
+                  <span class="strong">On-time delivery</span>
+                  <span class="muted">Web Development</span>
+                  <div class="bar"><span style="width: 88%"></span></div>
+                  <span class="mono">88%</span>
+                  <span class="muted">Digital Marketing</span>
+                  <div class="bar b2"><span style="width: 83%"></span></div>
+                  <span class="mono">83%</span>
+                </div>
+                <div class="compare">
+                  <span class="strong">Average quality</span>
+                  <span class="muted">Web Development</span>
+                  <div class="bar"><span style="width: 84%"></span></div>
+                  <span class="mono">84</span>
+                  <span class="muted">Digital Marketing</span>
+                  <div class="bar b2"><span style="width: 79%"></span></div>
+                  <span class="mono">79</span>
+                </div>
+                <div class="compare">
+                  <span class="strong">Employee-caused rework</span>
+                  <span class="muted">Web Development</span>
+                  <div class="bar"><span style="width: 12%"></span></div>
+                  <span class="mono">12%</span>
+                  <span class="muted">Digital Marketing</span>
+                  <div class="bar b2"><span style="width: 17%"></span></div>
+                  <span class="mono">17%</span>
+                </div>
+                <div class="compare">
+                  <span class="strong">Time on tasks</span>
+                  <span class="muted">Web Development</span>
+                  <div class="bar"><span style="width: 81%"></span></div>
+                  <span class="mono">81%</span>
+                  <span class="muted">Digital Marketing</span>
+                  <div class="bar b2"><span style="width: 76%"></span></div>
+                  <span class="mono">76%</span>
+                </div>
+              </div>
+              <div class="card-foot">
+                Web Development is ahead on all four measures. The widest gap is rework: 12% against 17%, where lower is better.
+              </div>
+            </section>
+
+            <section class="card" aria-labelledby="load-title">
+              <div class="card-head">
+                <h2 id="load-title">Workload</h2>
+                <span class="small muted">Allocated hours as a share of capacity</span>
+              </div>
+              <div class="card-body stack">
+                <table class="heat-table">
+                  <thead>
+                    <tr>
+                      <td></td>
+                      <th scope="col">2 Nov</th>
+                      <th scope="col">9 Nov</th>
+                      <th scope="col">16 Nov</th>
+                      <th scope="col">23 Nov</th>
+                      <th scope="col">30 Nov</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row">Rohan Deshmukh</th><td class="heat h2">88</td><td class="heat h3">96</td><td class="heat h3">102</td><td class="heat h4">118</td><td class="heat h3">104</td></tr>
+                    <tr><th scope="row">Kavya Nair</th><td class="heat h2">82</td><td class="heat h2">90</td><td class="heat h2">86</td><td class="heat h3">97</td><td class="heat h2">92</td></tr>
+                    <tr><th scope="row">Imran Sheikh</th><td class="heat h1">64</td><td class="heat h1">72</td><td class="heat h2">80</td><td class="heat h2">84</td><td class="heat h1">70</td></tr>
+                    <tr><th scope="row">Sneha Kulkarni</th><td class="heat h3">98</td><td class="heat h4">112</td><td class="heat h4">121</td><td class="heat h3">106</td><td class="heat h3">99</td></tr>
+                    <tr><th scope="row">Aditya Rao</th><td class="heat h1">76</td><td class="heat h2">81</td><td class="heat h2">88</td><td class="heat h2">90</td><td class="heat h2">85</td></tr>
+                    <tr><th scope="row">Meera Joshi</th><td class="heat h0">42</td><td class="heat h0">55</td><td class="heat h1">68</td><td class="heat h1">74</td><td class="heat h1">78</td></tr>
+                    <tr><th scope="row">Tanvi Shah</th><td class="heat h2">92</td><td class="heat h2">94</td><td class="heat h3">100</td><td class="heat h3">108</td><td class="heat h4">114</td></tr>
+                    <tr><th scope="row">Nikhil Menon</th><td class="heat h2">84</td><td class="heat h1">78</td><td class="heat h0">0</td><td class="heat h0">0</td><td class="heat h1">66</td></tr>
+                  </tbody>
+                </table>
+                <div class="legend" aria-label="Legend, percent of capacity">
+                  <span class="key"><span class="swatch h0"></span>Under 60</span>
+                  <span class="key"><span class="swatch h1"></span>60 to 79</span>
+                  <span class="key"><span class="swatch h2"></span>80 to 94</span>
+                  <span class="key"><span class="swatch h3"></span>95 to 109</span>
+                  <span class="key"><span class="swatch h4"></span>110 and over</span>
+                </div>
+              </div>
+              <div class="card-foot">
+                Sneha Kulkarni has been over capacity for two weeks. Rohan Deshmukh and Tanvi Shah each have one week over 110%. Nikhil Menon was on approved leave from 16 to 28 November.
+              </div>
+            </section>
+          </div>
+
+          <section aria-labelledby="proj-title" class="stack">
+            <div class="row between">
+              <h2 id="proj-title" style="font-size: var(--text-14)">Project health</h2>
+              <a href="#" class="small">All projects</a>
+            </div>
+            <div class="grid cols-4">
+              <a class="card proj" href="#">
+                <div class="row between"><span class="strong truncate">Orbit Dental website rebuild</span><span class="pill success">On track</span></div>
+                <span class="small muted">Client project · 6 members</span>
+                <div class="bar"><span style="width: 72%"></span></div>
+                <div class="row between small"><span>72% of tasks approved</span><span class="mono">310 / 420 h</span></div>
+                <span class="small muted">No overdue tasks. Burn is 74% of the estimate.</span>
+              </a>
+              <a class="card proj" href="#">
+                <div class="row between"><span class="strong truncate">Saffron Kitchen SEO retainer</span><span class="pill warning">At risk</span></div>
+                <span class="small muted">Client project · 3 members</span>
+                <div class="bar"><span style="width: 55%"></span></div>
+                <div class="row between small"><span>55% of tasks approved</span><span class="mono">148 / 160 h</span></div>
+                <span class="small muted">2 overdue tasks. Burn is 93% of the estimate with 55% done.</span>
+              </a>
+              <a class="card proj" href="#">
+                <div class="row between"><span class="strong truncate">Northwind Realty lead campaign</span><span class="pill danger">Off track</span></div>
+                <span class="small muted">Client project · 4 members</span>
+                <div class="bar over"><span style="width: 100%"></span></div>
+                <div class="row between small"><span>40% of tasks approved</span><span class="mono">205 / 180 h</span></div>
+                <span class="small muted">3 overdue tasks. Burn is 114% of the estimate.</span>
+              </a>
+              <a class="card proj" href="#">
+                <div class="row between"><span class="strong truncate">AarambhGrow brand refresh</span><span class="pill success">On track</span></div>
+                <span class="small muted">Internal project · 3 members</span>
+                <div class="bar"><span style="width: 85%"></span></div>
+                <div class="row between small"><span>85% of tasks approved</span><span class="mono">64 / 90 h</span></div>
+                <span class="small muted">No overdue tasks. Burn is 71% of the estimate.</span>
+              </a>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

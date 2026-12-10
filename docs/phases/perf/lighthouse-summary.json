@@ -1,0 +1,26 @@
+[
+  {
+    "name": "login",
+    "lcpMs": 2514.6242,
+    "cls": 0,
+    "score": 0.97,
+    "lcpOk": false,
+    "clsOk": true
+  },
+  {
+    "name": "command-center",
+    "lcpMs": 2668.7176,
+    "cls": 0,
+    "score": 0.97,
+    "lcpOk": false,
+    "clsOk": true
+  },
+  {
+    "name": "reports",
+    "lcpMs": 2665.5246500000003,
+    "cls": 0,
+    "score": 0.97,
+    "lcpOk": false,
+    "clsOk": true
+  }
+]

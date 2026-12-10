@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Timesheet week — AarambhGrow Performance OS (prototype)</title>
+    <script>
+      (function () {
+        var t;
+        try {
+          t = new URLSearchParams(location.search).get("theme") || localStorage.getItem("agpm-theme");
+        } catch (e) {}
+        if (t !== "dark" && t !== "light") {
+          t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        document.documentElement.dataset.theme = t;
+      })();
+    </script>
+    <link rel="stylesheet" href="../tokens.css" />
+    <link rel="stylesheet" href="prototype.css" />
+    <script src="prototype.js" defer></script>
+  </head>
+  <body data-page="timesheet-week" data-role="employee">
+    <div class="shell">
+      <aside class="sidebar" data-sidebar></aside>
+      <div class="main">
+        <header class="topbar" data-topbar data-crumbs="My work / Timesheet"></header>
+        <main class="page">
+          <div class="page-header">
+            <div>
+              <div class="row">
+                <h1>23 to 28 November 2026</h1>
+                <span class="pill">Draft</span>
+              </div>
+              <p>Hours come from your timers. Manual entries need a reason and are marked.</p>
+            </div>
+            <div class="row">
+              <a class="icon-btn" href="#" aria-label="Previous week"><i data-icon="chevron-left"></i></a>
+              <a class="icon-btn" href="#" aria-label="Next week"><i data-icon="chevron-right"></i></a>
+              <button class="btn" type="button"><i data-icon="plus"></i> Add manual entry</button>
+              <button class="btn btn-primary" type="button">Submit week</button>
+            </div>
+          </div>
+
+          <section class="card" aria-labelledby="grid-title">
+            <div class="card-head">
+              <h2 id="grid-title">Week</h2>
+              <div class="legend">
+                <span class="key"><span class="hatch-key"></span>Manual entry</span>
+                <span class="key"><span class="swatch" style="background: var(--warning-bg); border: 1px solid var(--warning-border)"></span>Unallocated</span>
+                <span class="key">Hours as decimals</span>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="week">
+                <thead>
+                  <tr>
+                    <th scope="col">Task or category</th>
+                    <th scope="col">Mon 23</th>
+                    <th scope="col">Tue 24</th>
+                    <th scope="col">Wed 25</th>
+                    <th scope="col">Thu 26</th>
+                    <th scope="col">Fri 27</th>
+                    <th scope="col">Sat 28</th>
+                    <th scope="col" class="off">Sun 29</th>
+                    <th scope="col" class="total">Total</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Appointment booking form <span class="small muted">Orbit Dental</span></th>
+                    <td class="empty">–</td>
+                    <td class="empty">–</td>
+                    <td class="empty">–</td>
+                    <td>3.00</td>
+                    <td>2.75</td>
+                    <td>2.50</td>
+                    <td class="off">Off</td>
+                    <td class="total">8.25</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Service pages redesign <span class="small muted">Orbit Dental</span></th>
+                    <td class="empty">–</td>
+                    <td>2.50</td>
+                    <td>2.00</td>
+                    <td class="manual" title="Manual entry. Reason: client call, timer was not started.">0.50<span class="sr-only"> manual entry: client call, timer was not started</span></td>
+                    <td class="empty">–</td>
+                    <td class="empty">–</td>
+                    <td class="off">Off</td>
+                    <td class="total">5.00</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Gallery lightbox <span class="small muted">Orbit Dental</span></th>
+                    <td>5.00</td>
+                    <td>3.00</td>
+                    <td>3.50</td>
+                    <td>2.00</td>
+                    <td>1.50</td>
+                    <td class="empty">–</td>
+                    <td class="off">Off</td>
+                    <td class="total">15.00</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Landing page fixes <span class="small muted">Northwind Realty</span></th>
+                    <td>2.00</td>
+                    <td>1.50</td>
+                    <td>2.00</td>
+                    <td class="empty">–</td>
+                    <td>3.25</td>
+                    <td>3.00</td>
+                    <td class="off">Off</td>
+                    <td class="total">11.75</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Meetings <span class="small muted">Category</span></th>
+                    <td class="manual" title="Manual entry. Reason: weekly planning meeting, no task timer.">1.00<span class="sr-only"> manual entry: weekly planning meeting, no task timer</span></td>
+                    <td class="empty">–</td>
+                    <td>0.50</td>
+                    <td class="empty">–</td>
+                    <td>0.50</td>
+                    <td class="empty">–</td>
+                    <td class="off">Off</td>
+                    <td class="total">2.00</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Learning <span class="small muted">Category</span></th>
+                    <td class="empty">–</td>
+                    <td class="empty">–</td>
+                    <td class="empty">–</td>
+                    <td class="empty">–</td>
+                    <td class="empty">–</td>
+                    <td>2.00</td>
+                    <td class="off">Off</td>
+                    <td class="total">2.00</td>
+                  </tr>
+                  <tr class="unalloc">
+                    <th scope="row">Unallocated <span class="small">At work, not logged</span></th>
+                    <td>–</td>
+                    <td>0.50</td>
+                    <td>–</td>
+                    <td>2.50</td>
+                    <td>–</td>
+                    <td>–</td>
+                    <td>–</td>
+                    <td>3.00</td>
+                  </tr>
+                </tbody>
+                <tfoot>
+                  <tr>
+                    <th scope="row">Logged</th>
+                    <td>8.00</td>
+                    <td>7.00</td>
+                    <td>8.00</td>
+                    <td>5.50</td>
+                    <td>8.00</td>
+                    <td>7.50</td>
+                    <td class="off">–</td>
+                    <td class="total">44.00</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">At work, break taken off</th>
+                    <td>8.00</td>
+                    <td>7.50</td>
+                    <td>8.00</td>
+                    <td>8.00</td>
+                    <td>8.00</td>
+                    <td>7.50</td>
+                    <td class="off">–</td>
+                    <td class="total">47.00</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </section>
+
+          <div class="grid split-wide">
+            <section class="card" aria-labelledby="day-title">
+              <div class="card-head">
+                <h2 id="day-title">Thursday 26 November</h2>
+                <span class="small muted">Drag a block to move it. Every change is recorded.</span>
+              </div>
+              <div class="card-body stack">
+                <div>
+                  <div class="daybar" id="day-thu" data-daybar data-from="09:30" data-to="18:00">
+                    <div class="block c3" data-start="09:30" data-end="11:30" title="Gallery lightbox, 09:30 to 11:30, 2.00 h, timer">Gallery lightbox</div>
+                    <div class="block manual" data-start="11:30" data-end="12:00" title="Service pages redesign, 11:30 to 12:00, 0.50 h, manual entry: client call">Call</div>
+                    <div class="block gap" data-start="12:00" data-end="13:00" title="Unallocated, 12:00 to 13:00, 1.00 h">Unallocated</div>
+                    <div class="block break" data-start="13:00" data-end="13:30" title="Break, 13:00 to 13:30">Break</div>
+                    <div class="block" data-start="13:30" data-end="16:30" title="Appointment booking form, 13:30 to 16:30, 3.00 h, timer">Appointment booking form</div>
+                    <div class="block gap" data-start="16:30" data-end="18:00" title="Unallocated, 16:30 to 18:00, 1.50 h">Unallocated</div>
+                  </div>
+                  <div class="dayaxis" data-dayaxis="day-thu" aria-hidden="true">
+                    <span>09:30</span><span>11:30</span><span>13:00</span><span>14:30</span><span>16:30</span><span>18:00</span>
+                  </div>
+                </div>
+                <div class="table-wrap">
+                  <table class="table">
+                    <thead>
+                      <tr><th scope="col">From</th><th scope="col">To</th><th scope="col">Entry</th><th scope="col">Source</th><th scope="col" class="num">Hours</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><td class="mono">09:30</td><td class="mono">11:30</td><td>Gallery lightbox</td><td>Timer</td><td class="num">2.00</td></tr>
+                      <tr><td class="mono">11:30</td><td class="mono">12:00</td><td>Service pages redesign</td><td><span class="pill plain">Manual</span> <span class="small muted">Client call, timer was not started</span></td><td class="num">0.50</td></tr>
+                      <tr><td class="mono">12:00</td><td class="mono">13:00</td><td>Unallocated</td><td class="muted">Nothing logged</td><td class="num">1.00</td></tr>
+                      <tr><td class="mono">13:00</td><td class="mono">13:30</td><td>Break</td><td class="muted">Policy break</td><td class="num">0.50</td></tr>
+                      <tr><td class="mono">13:30</td><td class="mono">16:30</td><td>Appointment booking form</td><td>Timer</td><td class="num">3.00</td></tr>
+                      <tr><td class="mono">16:30</td><td class="mono">18:00</td><td>Unallocated</td><td class="muted">Nothing logged</td><td class="num">1.50</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </section>
+
+            <section class="card sticky-side" aria-labelledby="sum-title">
+              <div class="card-head"><h2 id="sum-title">Before you submit</h2></div>
+              <div class="card-body stack">
+                <dl class="summary">
+                  <dt>Logged from timers</dt>
+                  <dd>42.50 h</dd>
+                  <dt>Logged manually, 2 entries</dt>
+                  <dd>1.50 h</dd>
+                  <dt class="strong">Logged in total</dt>
+                  <dd class="strong">44.00 h</dd>
+                  <dt>At work, from attendance</dt>
+                  <dd>47.00 h</dd>
+                  <dt>Unallocated</dt>
+                  <dd>3.00 h</dd>
+                </dl>
+                <div class="note">
+                  <i data-icon="alert"></i>
+                  <span>3.00 hours on Tuesday and Thursday are not logged against anything. You can add entries for them, or submit as it is. Your team leader sees unallocated time when approving.</span>
+                </div>
+                <p class="small muted">After you submit, the week is locked. A change then needs a correction request with a reason.</p>
+              </div>
+              <div class="card-foot">
+                <a href="#">Add an entry for Thursday</a>
+              </div>
+            </section>
+          </div>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

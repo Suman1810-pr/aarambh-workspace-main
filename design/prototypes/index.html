@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Phase 0 prototypes — AarambhGrow Performance OS</title>
+    <script>
+      (function () {
+        var t;
+        try {
+          t = new URLSearchParams(location.search).get("theme") || localStorage.getItem("agpm-theme");
+        } catch (e) {}
+        if (t !== "dark" && t !== "light") {
+          t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        document.documentElement.dataset.theme = t;
+      })();
+    </script>
+    <link rel="stylesheet" href="../tokens.css" />
+    <link rel="stylesheet" href="prototype.css" />
+    <script src="prototype.js" defer></script>
+  </head>
+  <body data-page="index">
+    <main class="index">
+      <div class="row between">
+        <div>
+          <p class="small muted">AarambhGrow Performance OS · Phase 0</p>
+          <h1>Low-fidelity prototypes</h1>
+        </div>
+        <button class="icon-btn" type="button" data-theme-toggle></button>
+      </div>
+      <p class="muted">
+        Six static screens that share one token file. They show layout, hierarchy, and the populated state with sample data. Nothing is saved and there is no server. Use the sun or moon button on any screen to switch theme.
+      </p>
+
+      <div class="grid cols-2">
+        <a class="card index-card" href="command-center.html">
+          <span class="strong">Command Center</span>
+          <span class="small muted">Management. Metric strip, attention queue, department comparison, workload, project health.</span>
+        </a>
+        <a class="card index-card" href="my-day.html">
+          <span class="strong">My Day</span>
+          <span class="small muted">Employee, phone first. Check-in, today's tasks, time ring, timer dock. Try it at 390px wide.</span>
+        </a>
+        <a class="card index-card" href="task-drawer.html">
+          <span class="strong">Task drawer</span>
+          <span class="small muted">Management. Task table with the drawer open: revisions, five tabs, time, review history.</span>
+        </a>
+        <a class="card index-card" href="review-workspace.html">
+          <span class="strong">Review Workspace</span>
+          <span class="small muted">Reviewer. Evidence on the left, star criteria and decision on the right. Keys 1 to 5 rate.</span>
+        </a>
+        <a class="card index-card" href="score-anatomy.html">
+          <span class="strong">Score Anatomy</span>
+          <span class="small muted">Management. One appraisal broken into measures, with formulas, source tasks, coverage, and an adjustment. Uses KPI fixture 7.</span>
+        </a>
+        <a class="card index-card" href="timesheet-week.html">
+          <span class="strong">Timesheet week</span>
+          <span class="small muted">Employee. Week grid, manual and unallocated time, one day as a timeline, submission summary.</span>
+        </a>
+      </div>
+
+      <section class="stack" aria-labelledby="tokens-title">
+        <h2 id="tokens-title" style="font-size: var(--text-14)">Tokens in the current theme</h2>
+        <div>
+          <p class="small muted" style="margin-bottom: var(--space-2)">Surfaces and accent</p>
+          <div class="swatches">
+            <span style="background: var(--bg)" title="--bg"></span>
+            <span style="background: var(--surface-1)" title="--surface-1"></span>
+            <span style="background: var(--surface-2)" title="--surface-2"></span>
+            <span style="background: var(--surface-3)" title="--surface-3"></span>
+            <span style="background: var(--accent)" title="--accent"></span>
+            <span style="background: var(--accent-2)" title="--accent-2"></span>
+            <span style="background: var(--accent-soft)" title="--accent-soft"></span>
+            <span style="background: var(--gradient-signal)" title="--gradient-signal"></span>
+          </div>
+        </div>
+        <div>
+          <p class="small muted" style="margin-bottom: var(--space-2)">Status</p>
+          <div class="row wrap">
+            <span class="pill success">Approved</span>
+            <span class="pill warning">Rework required</span>
+            <span class="pill danger">Overdue</span>
+            <span class="pill info">In progress</span>
+            <span class="pill accent">Submitted for review</span>
+            <span class="pill">Draft</span>
+          </div>
+        </div>
+        <div>
+          <p class="small muted" style="margin-bottom: var(--space-2)">Chart colours 1 to 8</p>
+          <div class="swatches">
+            <span style="background: var(--chart-1)" title="--chart-1"></span>
+            <span style="background: var(--chart-2)" title="--chart-2"></span>
+            <span style="background: var(--chart-3)" title="--chart-3"></span>
+            <span style="background: var(--chart-4)" title="--chart-4"></span>
+            <span style="background: var(--chart-5)" title="--chart-5"></span>
+            <span style="background: var(--chart-6)" title="--chart-6"></span>
+            <span style="background: var(--chart-7)" title="--chart-7"></span>
+            <span style="background: var(--chart-8)" title="--chart-8"></span>
+          </div>
+        </div>
+        <div>
+          <p class="small muted" style="margin-bottom: var(--space-2)">Workload scale</p>
+          <div class="swatches">
+            <span class="h0" title="--heat-0"></span>
+            <span class="h1" title="--heat-1"></span>
+            <span class="h2" title="--heat-2"></span>
+            <span class="h3" title="--heat-3"></span>
+            <span class="h4" title="--heat-4"></span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
